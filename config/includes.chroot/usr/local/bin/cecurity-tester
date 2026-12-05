@@ -1,0 +1,50 @@
+
+#!/bin/bash
+
+while true; do
+    clear
+    echo "================================"
+    echo "     CECURITY HACK TESTER"
+    echo "================================"
+    echo ""
+    echo "1. Network information"
+    echo "2. Internet connection test"
+    echo "3. Open ports on this computer"
+    echo "4. DNS information"
+    echo "5. Exit"
+    echo ""
+    read -rp "Select option: " choice
+
+    case "$choice" in
+        1)
+            ip -brief address
+            ;;
+        2)
+            if curl -Is --max-time 5 https://debian.org >/dev/null; then
+                echo "Internet connection: OK"
+            else
+                echo "Internet connection: FAILED"
+            fi
+            ;;
+        3)
+            ss -tuln
+            ;;
+        4)
+            read -rp "Enter a domain: " domain
+            if [[ "$domain" =~ ^[a-zA-Z0-9.-]+$ ]]; then
+                getent ahosts "$domain"
+            else
+                echo "Invalid domain."
+            fi
+            ;;
+        5)
+            exit 0
+            ;;
+        *)
+            echo "Invalid option."
+            ;;
+    esac
+
+    echo ""
+    read -rp "Press Enter to continue..."
+done
