@@ -1,0 +1,10 @@
+
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CECURITY HACK Start Menu
+Comment=Open the CECURITY HACK application launcher
+Exec=cecurity-menu
+Icon=applications-system
+Terminal=false
+Categories=System;
