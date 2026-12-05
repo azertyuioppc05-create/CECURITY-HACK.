@@ -2,9 +2,9 @@
 #!/bin/bash
 set -e
 
-echo "=================================="
+echo "================================"
 echo "       CECURITY HACK 1.0"
-echo "=================================="
+echo "================================"
 
 export DEBIAN_FRONTEND=noninteractive
 
@@ -21,7 +21,6 @@ apt-get install -y \
   ca-certificates
 
 mkdir -p config/package-lists
-mkdir -p config/includes.chroot/etc/skel
 
 cat > config/package-lists/cecurity.list.chroot <<'EOF'
 linux-image-amd64
@@ -33,11 +32,18 @@ network-manager
 firefox-esr
 xfce4
 xfce4-terminal
+xfce4-goodies
+geany
 git
 curl
 wget
 nano
-code
+python3
+python3-pip
+python3-venv
+nmap
+whois
+dnsutils
 EOF
 
 lb config \
@@ -52,3 +58,4 @@ lb config \
 lb build
 
 echo "CECURITY HACK BUILD COMPLETE!"
+
