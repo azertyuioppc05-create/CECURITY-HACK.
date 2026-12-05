@@ -1,0 +1,40 @@
+
+#!/bin/bash
+
+choice=$(zenity --list \
+  --title="CECURITY HACK" \
+  --width=450 \
+  --height=420 \
+  --text="Welcome to CECURITY HACK 1.0" \
+  --column="Applications" \
+  "Terminal" \
+  "Cybersecurity Tester" \
+  "Firefox" \
+  "Code Studio" \
+  "Open Website" \
+  "Power Off")
+
+case "$choice" in
+  "Terminal")
+    xfce4-terminal &
+    ;;
+  "Cybersecurity Tester")
+    xfce4-terminal -e "cecurity-tester" &
+    ;;
+  "Firefox")
+    firefox-esr &
+    ;;
+  "Code Studio")
+    geany &
+    ;;
+  "Open Website")
+    URL=$(zenity --entry --title="Open Website" \
+      --text="Enter website address:")
+    if [[ "$URL" =~ ^https?:// ]]; then
+      firefox-esr "$URL" &
+    fi
+    ;;
+  "Power Off")
+    xfce4-session-logout --halt
+    ;;
+esac
