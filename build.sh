@@ -58,4 +58,3 @@ lb config \
 lb build
 
 echo "CECURITY HACK BUILD COMPLETE!"
-
